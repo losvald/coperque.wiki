@@ -1,6 +1,4 @@
-# Development
-
-## Paper notes
+# Paper notes
 
 In ASCII art, we use:
 
@@ -18,9 +16,9 @@ In ASCII art, we use:
   be transferred between ends of buffers because there is a *child*
   deque/steque (holding elements in between)
 
-### [`Deq`](https://github.com/losvald/coperque/blob/master/src/main/scala/Deq.scala) - Double-ended queue *without* concatenation (Section 4)
+## [`Deq`](https://github.com/losvald/coperque/blob/master/src/main/scala/Deq.scala) - Double-ended queue *without* concatenation (Section 4)
 
-#### Re-establishing regularity (`fix`)
+### Re-establishing regularity (`fix`)
 
 - Let `d` be the *topmost* Red deque, and `c` be its child
 
@@ -34,7 +32,7 @@ Commonly used observations:
    may be Red, so turning `GY*R` into `RY*R` would make it
    non-regular.)
 
-##### Two-buffer case
+#### Two-buffer case
 
  1. If either buffer of the child is empty, transfer from the other one
 	(okay because it is bottommost).
@@ -56,10 +54,10 @@ Note observation #3 is not a problem:
          x  x     x  x        o  o  o  o    o  o  o  o
           R    X    R
 
-### `CatSteq` - Catenable stack supporting *inject* (Section 5)
+## `CatSteq` - Catenable stack supporting *inject* (Section 5)
 
 **TODO**
 
-### `CatDeq` - Catenable Double-ended queue (Section 6)
+## `CatDeq` - Catenable Double-ended queue (Section 6)
 
 **TODO**
