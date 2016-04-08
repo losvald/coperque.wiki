@@ -32,7 +32,7 @@ Commonly used observations:
    may be Red, so turning `GY*R` into `RY*R` would make it
    non-regular.)
 
-#### Two-buffer case
+#### Two-buffer case (`c` will have at most 2 buffers)
 
  1. If either buffer of the child is empty, transfer from the other one
 	(okay because it is bottommost).
@@ -53,6 +53,41 @@ Note observation #3 is not a problem:
           / |     | \   <===  | \   | \  OR  / |   / |
          x  x     x  x        o  o  o  o    o  o  o  o
           R    X    R
+
+#### One-buffer case (`c` will have at most 1 buffer)
+
+In this case, the bigger buffer of `d` has *at least 2* elements.
+
+##### Empty smaller buffer
+
+                     |  _ G_
+         o? o? o  o  |  o  o
+                 v        ^
+                / |?     / \
+               o  o     o  o
+               -  - [YX]  G
+
+##### Full bigger buffer(s)
+
+            R        |     [GRY]           [YR]
+      o  o  o  x  x  | (o  o  o?|x  x  o  o  o?)
+                 v     ( ^?  OR   v            )
+             (  / |   /\ ?)      | \
+               o  o  o  o        o  o
+                  [YXG]          -Y -
+
+#### No-buffer case (`c` will be eliminated)
+
+In this case, buffers of `d` contain *at most 1* element in total.
+Consequently, `c` must contain a *single* pair (otherwise, `d` would
+be yellow).
+
+     [YR]_  _  |  R
+      o? o  o  |
+           ^
+          /\
+         x  x
+           X
 
 ## `CatSteq` - Catenable stack supporting *inject* (Section 5)
 
