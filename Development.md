@@ -91,7 +91,39 @@ be yellow).
 
 ## `CatSteq` - Catenable stack supporting *inject* (Section 5)
 
-**TODO**
+Let `>` and `<` denote an element that belong prefix and suffix at
+level 0.  Similarly, let a (2*i + 1)-line string starting (ending)
+with `|`..`\` (`|`..`/`) or `/`..`|` (`\`..`|`) denote a pair that belongs
+to prefix or suffix at level i.  For instance,
+the following
+
+	                                                 |
+	>  >                                             |                        <
+	      ______Prefix_pair_________________             ____Suffix_pair_____
+	      |P  |P1\  |P2  |  \  Q' /  |\ /S3|\  |  \+ |? /    |\{2,}|? ? /|* |*
+	      >>  >>>   >>>  >>>>  |  >>>>  >>>          |  >>+ (      | )
+	      |   |__/  |    |P'/  |  \S'|/ \__|/  |  /  |  \    |/    |    \|  |
+	          empty -----non-empty---- empty                 -pair-steque-
+	          ---------pair-steQue----------
+
+denotes an *two*-level expansion of a steque with the following
+structure:
+
+* 2 (1) elements in the prefix (suffix) at the top level (i.e., level 0)
+* at least 2 pairs in the prefix at level 1 (note wide version of `>`
+  and `>` spanning `2*1+1 =` 3 lines
+* pair *P* has `>>` as prefix and a non-empty steque of pairs (*Q*)
+  that consists of three pairs (*P1*, *P2* and *S3*) and is bottommost
+  * pairs *P1* and *P2* comprise the prefix of the pair steque *Q*
+  * *S3* is a single-pair suffix of *Q*
+* for convenience, nested pairs (comprising pair steques) have an
+  additional element for each level of nesting
+  * *P2* stores a non-empty pair steque *Q'*, whose child steque is
+    not expanded for clarity (hence `|` is shown, unlike in *Q*)
+  * pairs *P'* and *S'* form a prefix and suffix of *Q'*, respectively, each
+    storing an empty pair steque
+* any valid number of suffix pairs at level 1, as described by the
+  regular expression on the right-hand side of level 1
 
 ## `CatDeq` - Catenable Double-ended queue (Section 6)
 
