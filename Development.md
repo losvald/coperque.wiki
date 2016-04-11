@@ -97,31 +97,34 @@ with `|`..`\` (`|`..`/`) or `/`..`|` (`\`..`|`) denote a pair that belongs
 to prefix or suffix at level i.  For instance,
 the following
 
-	                                                 |
-	>  >                                             |                        <
-	      ______Prefix_pair_________________             ____Suffix_pair_____
-	      |P  |P1\  |P2  |  \  Q' /  |\ /S3|\  |  \+ |? /    |\{2,}|? ? /|* |*
-	      >>  >>>   >>>  >>>>  |  >>>>  >>>          |  >>+ (      | )
-	      |   |__/  |    |P'/  |  \S'|/ \__|/  |  /  |  \    |/    |    \|  |
-	          empty -----non-empty---- empty                 -pair-steque-
-	          ---------pair-steQue----------
+	pref.                                       |
+	>  >                                        |                         <
+	      ______Prefix_pair____________             _____Suffix_pair_____
+	  	  P   -------pair-steQue-------                ---pair-steque--
+	      |   |P1\  |P2  /  |\  |  /S3|\  |  \+ |? /    |\{2,} |? ? /|* |*
+	      >>  >>>   >>>  >>>>   |  >>>    >>+   |  >>+ (       | )
+	      |   |__/  |  Q'\S'|/  |  \__|/  |  /  |  \    |/     |    \|  |
+	          empty      suf.  chi empty       opt.     prefix chi suf.
+	          steq.      only  ld  steq.      child     pairs  ld  pairs
 
 denotes an *two*-level expansion of a steque with the following
 structure:
 
 * 2 (1) elements in the prefix (suffix) at the top level (i.e., level 0)
-* at least 2 pairs in the prefix at level 1 (note wide version of `>`
-  and `>` spanning `2*1+1 =` 3 lines
-* pair *P* has `>>` as prefix and a non-empty steque of pairs (*Q*)
-  that consists of three pairs (*P1*, *P2* and *S3*) and is bottommost
-  * pairs *P1* and *P2* comprise the prefix of the pair steque *Q*
-  * *S3* is a single-pair suffix of *Q*
-* for convenience, nested pairs (comprising pair steques) have an
+* at least 2 pairs in the prefix at level 1 (note tall version of `>`
+  and `<` spanning `2*1+1 =` 3 lines)
+* pair *P* has `>>` as prefix and a non-empty steque of pairs (*Q*),
+  which is composed of:
+  * pairs *P1* and *P2* that comprise its prefix
+  * an unexpanded child steque (note `|` spanning three lines)
+  * *S3*, its single-pair suffix
+* nested pairs in *P* (comprising pair steques) have an
   additional element for each level of nesting
-  * *P2* stores a non-empty pair steque *Q'*, whose child steque is
-    not expanded for clarity (hence `|` is shown, unlike in *Q*)
-  * pairs *P'* and *S'* form a prefix and suffix of *Q'*, respectively, each
-    storing an empty pair steque
+  * *P2* stores a suffix-only pair steque *Q'*, which
+	is bottommost and stores a single pair *S'*
+  * *S'* stores an empty pair steque
+* an optional child steque (note `|` followed by `?`), preceded
+  by at least one other pair that forms a prefix
 * any valid number of suffix pairs at level 1, as described by the
   regular expression on the right-hand side of level 1
 
