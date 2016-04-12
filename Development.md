@@ -10,7 +10,7 @@ In ASCII art, we use:
   up or down (respectively), where `-` and `_` denote the newly pushed
   elements unless the operation is conditional (i.e., followed by `?`)
 * `o` (and `x`) to denote elements (that are removed, respectively)
-* `/ |`, `| \` and `/\`, to represent pairs (of elements) comprising
+* `| \`, `/ |` and `/\`, to represent pairs (of elements) comprising
   prefix, suffix or either
 * the `|` symbol that spans *two lines* to emphasize elements *cannot*
   be transferred between ends of buffers because there is a *child*
@@ -40,8 +40,8 @@ Commonly used observations:
 
          [YR]_  _        |                 [RY]
           o? o  o        |        x  x  o  o  o?
-               ^                   v      # In the worst (best) case both
-              / |   / |* |? | \ * | \     # buffers of a child become Red
+              ^                     v     # In the worst (best) case both
+             | \   | \ * |?  / |*  / |    # buffers of a child become Red
              x  x  o  o  |  o  o  o  o    # (or the child is eliminated).
                        [GYRX]     -  -
 
@@ -49,8 +49,8 @@ Note observation #3 is not a problem:
 
      [YR]_  _  |  _  _ [YR]    # If child changes color from G to R,
       o? o  o  |  o  o  o?     # it is eliminated (it was bottommost).
-           ^       ^              G              G
-          / |     | \   <===  | \   | \  OR  / |   / |
+          ^         ^             G              G
+         | \       / |  <===  | \   | \  OR  / |   / |
          x  x     x  x        o  o  o  o    o  o  o  o
           R    X    R
 
@@ -62,8 +62,8 @@ In this case, the bigger buffer of `d` has *at least 2* elements.
 
                      |  _ G_
          o? o? o  o  |  o  o
-                 v        ^
-                / |?     / \
+                v         ^
+               | \ ?     /\
                o  o     o  o
                -  - [YX]  G
 
@@ -71,10 +71,10 @@ In this case, the bigger buffer of `d` has *at least 2* elements.
 
             R        |     [GRY]           [YR]
       o  o  o  x  x  | (o  o  o?|x  x  o  o  o?)
-                 v     ( ^?  OR   v            )
-             (  / |   /\ ?)      | \
+                v      ( ^?  OR    v           )
+             ( | \    /\ ?)       / |
                o  o  o  o        o  o
-                  [YXG]          -Y -
+                  [YXG]          - Y-
 
 #### No-buffer case (`c` will be eliminated)
 
