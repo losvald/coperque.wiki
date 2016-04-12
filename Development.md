@@ -91,19 +91,19 @@ be yellow).
 
 ## `CatSteq` - Catenable stack supporting *inject* (Section 5)
 
-Let `<` and `>` denote an element that belong prefix and suffix at
+Let `>` and `<` denote an element that belong prefix and suffix at
 level 0.  Similarly, let a (2*i + 1)-line string starting (ending)
-with `/`..`|` (`\`..`|`) or `|`..`\` (`|`..`/`) denote a pair that belongs
+with `|`..`\` (`|`..`/`) or `/`..`|` (`\`..`|`) denote a pair that belongs
 to prefix or suffix at level i.  For instance,
 the following
 
 	pref.                                       |
-	<  <                                        |                         >
-	      _______Prefix_pair____________           _____Suffix_pair______
+	>  >                                        |                         <
+	      ______Prefix_pair____________             _____Suffix_pair_____
 	  	  P   -------pair-steQue-------                ---pair-steque--
-	      /   /P1|  /P2  |  \|  |  |S3\|  /  |+ |? |    /|{2,} |? ? |\* \*
-	      <<  <<<   <<<  <<<<   |  <<<    <<+   |  <<+ (       | )
-	      \   \__|  \  Q'|S'/|  |  |__/|  \  |  |  |    \|     |    |/  /
+	      |   |P1\  |P2  /  |\  |  /S3|\  |  \+ |? /    |\{2,} |? ? /|* |*
+	      >>  >>>   >>>  >>>>   |  >>>    >>+   |  >>+ (       | )
+	      |   |__/  |  Q'\S'|/  |  \__|/  |  /  |  \    |/     |    \|  |
 	          empty      suf.  chi empty       opt.     prefix chi suf.
 	          steq.      only  ld  steq.      child     pairs  ld  pairs
 
@@ -111,8 +111,8 @@ denotes an *two*-level expansion of a steque with the following
 structure:
 
 * 2 (1) elements in the prefix (suffix) at the top level (i.e., level 0)
-* at least 2 pairs in the prefix at level 1 (note tall version of `<`
-  and `>` spanning `2*1+1 =` 3 lines)
+* at least 2 pairs in the prefix at level 1 (note tall version of `>`
+  and `<` spanning `2*1+1 =` 3 lines)
 * pair *P* has `>>` as prefix and a non-empty steque of pairs (*Q*),
   which is composed of:
   * pairs *P1* and *P2* that comprise its prefix
