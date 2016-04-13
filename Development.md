@@ -2,21 +2,70 @@
 
 In ASCII art, we use:
 
-* POSIX regular expression symbols `*` and `?`, subexpressions `()`,
-  bracket expressions `[]` and sometimes `|` (choice); these can be
-  applied to colors, (pairs of) elements/deques, and operations
+ 1. POSIX regular expression symbols `?`, `*`, and `+`, subexpressions
+    `()`, bracket expressions `[]` and sometimes `|` (choice); these
+    can be applied to colors, (tuples of) elements/deques, and
+    operations
+ 2. symbols `^` and `v` to denote pop operation followed by push level
+    up or down (respectively), where `-` and `_` denote the newly
+    pushed elements unless the operation is conditional (i.e.,
+    followed by `?`)
+ 3. `o` (and `x`) to denote elements (that are removed, respectively)
+ 4. `>` and `<` to denote elements that belong to prefix or suffix, respectively
+ 5. `| \`, `/ |` and `/ \`, to represent tuples (of elements)
+    comprising prefix, suffix or either, respectively
+ 6. `| /`, `\ |` and `\ /`, to form multiline arrows together
+    with 5., denoting tuples in a deque/steque
+ 7. the `|` symbol that spans *two or more lines* to emphasize
+    elements *cannot* be transferred between ends of buffers because
+    there is a *child* deque/steque, holding elements in between
 
-* symbols `^` and `v` to denote pop operation followed by push level
-  up or down (respectively), where `-` and `_` denote the newly pushed
-  elements unless the operation is conditional (i.e., followed by `?`)
-* `o` (and `x`) to denote elements (that are removed, respectively)
-* `| \`, `/ |` and `/\`, to represent pairs (of elements) comprising
-  prefix, suffix or either
-* the `|` symbol that spans *two lines* to emphasize elements *cannot*
-  be transferred between ends of buffers because there is a *child*
-  deque/steque (holding elements in between)
+Note similarity of (multiline) arrows and `|` to the notation in the
+paper using closed brackets (`>...<` ~ `[...]` and `|` ~ `[]`).
 
-## [`Deq`](https://github.com/losvald/coperque/blob/master/src/main/scala/Deq.scala) - Double-ended queue *without* concatenation (Section 4)
+This allows for a compact representation of a *mutually recursive*
+structure of catenable deque/steque *Q*_0, which is roughly defined as
+follows;
+
+* ***Q_n*** = (***T_n***\*, ***Q_n*+1**, *T_n*\* *T_n*) | (*T_n*-1
+  *T_n*\*, *Q_n*+1, *T_n*\*) **| 0**
+* ***T_n*** = (***T_n*-1**\*, ***Q_n***, *T_n*-1\* *T_n*-1) | (*T_n*-1
+  *T_n*-1\*, *Q_n*, *T_n*-1\*)
+* ***T*_0** = **.** ; an *element*
+
+Note children of *same or deeper level* can *optionally* be nested,
+but *at least a* tuple (element) in prefix or suffix is required at
+each level. (The top level can be empty if the whole deque/steque is
+empty.)
+
+For instance,
+(....,((..,0,.)(..,(((0,0,..)),[],((0,0,.))),0),[],((..,(((..,0,0)),(((0,0,((..,0,.)(...,0,0)))),0,0),((..,0,0))),..))),.....)
+can be represented as follows:
+
+                _____prefix________    c l _________suffix___________
+	   _prefix_ tuple  another tuple   h e      single tuple           _suffix__
+	l  elements ----- ---------|------ i|v --------|---------\--------  elements
+	e   - - - - |   \ |   | \ c|l / |\ l|e /   | \ /   | /   | / |   | - - - - -
+	v 0 > > > > > > < > > < < h|v <    d|l > > > > > > < > > > > > < < < < < < <
+	e 1         |   / |   | / i|l \ |/  |2 \   | / \   | \   | \ |   |
+	l 2	               pfx--- l|2 ---sfx|          |---- ----/
+	   	                 nested tuples             -----------
+                                                   child level 2
+
+
+
+## Common observations
+
+ 1. (Every *preferred path* that starts at) a *child of Red* parent is
+    *Green* if not Yellow, and *regular*
+ 2. Reqular *Q* is still semiregular (regular) after removal of
+    (push/injection, respectively) the first and/or last element
+ 3. Semiregularity (regularity) is preserved by catenation (if left
+    operand is a *regular steque*, respectively)
+ 4. Color of *Q_n* is always *the worse* of those of
+	prefix/suffix, but *better if* one is empty and there is no child
+
+## [`Deq`](https://github.com/losvald/coperque/blob/master/src/main/scala/Deq.scala) - Double-ended queue *without* catenation (Section 4)
 
 ### Re-establishing regularity (`fix`)
 
