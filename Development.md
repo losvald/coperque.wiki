@@ -1,49 +1,47 @@
-# Paper notes
+## Paper notes
 
-In ASCII art, we use:
+In ASCII art, we use the following symbols:
 
- 1. POSIX regular expression symbols `?`, `*`, and `+`, subexpressions
-    `()`, bracket expressions `[]` and sometimes `|` (choice); these
-    can be applied to colors, (tuples of) elements/deques, and
-    operations
- 2. symbols `^` and `v` to denote pop operation followed by push level
-    up or down (respectively), where `-` and `_` denote the newly
+ 1. `{n,}`/`{,m}` (or `{n,m}`) to indicate at least/most *n*/*m* (or
+    both) *repetitions* (with shorthands `{n}`=`{n,n}`, `?`=`{,0}`,
+    `*`=`{0,}`, `+`=`{1,}`), `()` for *grouping*, `|` and `[]` for
+    *choice*, all from **POSIX regular expressions**; these **can be
+    applied to** colors, deque/steque (elements), tuples (pairs and
+    triples)
+ 2. `^` and `v` to denote *a pop followed by a push* level
+    **up or down** (respectively), where `-` and `_` denote the newly
     pushed elements unless the operation is conditional (i.e.,
     followed by `?`)
- 3. `o` (and `x`) to denote elements (that are removed, respectively)
- 4. `>` and `<` to denote elements that belong to prefix or suffix, respectively
- 5. `| \`, `/ |` and `/ \`, to represent tuples (of elements)
-    comprising prefix, suffix or either, respectively
- 6. `| /`, `\ |` and `\ /`, to form multiline arrows together
+ 3. `o` (and `x`) to denote an *element* (that is *removed*, respectively)
+ 4. `>` and `<` to denote an **element in a *prefix* or *suffix***,
+    respectively, forming a *buffer* at the top level
+ 5. `| \`, `/ |` and `/ \`, to represent **tuples** (of elements)
+    comprising *prefix*, *suffix* or ***either***, respectively
+ 6. `| /`, `\ |` and `\ /`, to form **multiline** arrows together
     with 5., denoting tuples in a deque/steque
- 7. the `|` symbol that spans *two or more lines* to emphasize
-    elements *cannot* be transferred between ends of buffers because
-    there is a *child* deque/steque, holding elements in between
+ 7. `|` that spans *two or more lines* to emphasize elements *cannot*
+    be transferred between ends of buffers because there is a **child
+    deque/steque**, holding elements in between
 
-Note similarity of (multiline) arrows and `|` to the notation in the
-paper using closed brackets (`>...<` ~ `[...]` and `|` ~ `[]`).
+(Note similarity of (multiline) arrows and `|` to the notation in the
+paper; `>...<` ~ `[...]` and `|` ~ `[]`.)
 
-This allows for a compact representation of a *mutually recursive*
-structure of catenable deque/steque *Q*_0, which is roughly defined as
-follows;
+This allows us to compactly represent a catenable deque/steque *Q*0, which
+is *mutually recursive* and roughly:
 
-* ***Q_n*** = {} | \[***T_n***\* ***Q_n*+1** *T_n*\* *T_n*\] |
-  *\[*T_n* T_n*\* *Q_n*+1 *T_n*\*\]
-* ***T_n*** = (***T_n*-1**\*, ***Q_n***, *T_n*-1\* *T_n*-1) | (*T_n*-1
-  *T_n*-1\*, *Q_n*, *T_n*-1\*)
-* ***T*_0** = **.** ; an *element*
-
-Note children of *same or deeper level* can *optionally* be nested,
-but *at least a* tuple (element) in prefix or suffix is required at
-each level. (The top level can be empty if the whole deque/steque is
-empty.)
+* ***Qn*** = {} | \[***Tn***\* ***Qn*+1** *Tn*\**Tn*\] |
+  \[*TnTn*\* *Qn*+1 *Tn*\*\] |
+  **\[***TnTn*\* ***Qn*+1** *TnTn***,** *TnTn* ***Qn*+1** *Tn*\**Tn***\]**
+* ***Tn*** = (***Tn*-1**\*, ***Qn***, *Tn*-1\**Tn*-1) |
+  (*Tn*-1*Tn*-1\*, *Qn*, *Tn*-1\*) ; prefix, deque/steque of tuples, suffix
+* ***T*0** = **.** ; an *element*
 
 For instance,
 \[**....** \[(**..**,{},**.**)(**..**,\[(,{},**..**) \[\] (,{},**.**)\],)
  \[\]
  (**..**,\[(**..**,{},) \[(,\[{} (**..**,{},**.**)(**...**,{},)\],)
  {}\] (**..**,{},)\],**..**)\] **.....**\]
-can be represented as follows:
+can be represented as follows (empty sequence of *Tn* is blank):
 
                 _____prefix________    c l _________suffix___________
 	   _prefix_ tuple  another tuple   h e      single tuple           _suffix__
@@ -55,18 +53,21 @@ can be represented as follows:
 	   	                 nested tuples             -----------
                                                    child level 2
 
-
+Note children of *same or deeper level* can *optionally* be nested,
+but *at least a* tuple (element) in either prefix or suffix is
+required at each level. (The top level can be empty if the whole
+deque/steque is empty.)
 
 ## Common observations
 
- 1. (Every *preferred path* that starts at) a *child of Red* parent is
-    *Green* if not Yellow, and *regular*
- 2. Reqular *Q* is still semiregular (regular) after removal of
-    (push/injection, respectively) the first and/or last element
- 3. Semiregularity (regularity) is preserved by catenation (if left
+ 1. (Every *preferred path* that starts at) a **child of Red** parent is
+    **Green** if not Yellow, and **regular**
+ 2. **Reqular** *Qn* is still (semi)regular after a push/inject
+    (removal from either ends, respectively)
+ 3. Semiregularity (regularity) is preserved by **catenation** (if left
     operand is a *regular steque*, respectively)
- 4. Color of *Q_n* is always *the worse* of those of
-	prefix/suffix, but *better if* one is empty and there is no child
+ 4. Color of *Qn* is always *the worse* of those of prefix/suffix, but
+	*better if* one is empty **and** there is no child
 
 ## [`Deq`](https://github.com/losvald/coperque/blob/master/src/main/scala/Deq.scala) - Double-ended queue *without* catenation (Section 4)
 
