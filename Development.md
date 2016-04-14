@@ -27,8 +27,8 @@ This allows for a compact representation of a *mutually recursive*
 structure of catenable deque/steque *Q*_0, which is roughly defined as
 follows;
 
-* ***Q_n*** = (***T_n***\*, ***Q_n*+1**, *T_n*\* *T_n*) | (*T_n*-1
-  *T_n*\*, *Q_n*+1, *T_n*\*) **| 0**
+* ***Q_n*** = {} | \[***T_n***\* ***Q_n*+1** *T_n*\* *T_n*\] |
+  *\[*T_n* T_n*\* *Q_n*+1 *T_n*\*\]
 * ***T_n*** = (***T_n*-1**\*, ***Q_n***, *T_n*-1\* *T_n*-1) | (*T_n*-1
   *T_n*-1\*, *Q_n*, *T_n*-1\*)
 * ***T*_0** = **.** ; an *element*
@@ -39,7 +39,10 @@ each level. (The top level can be empty if the whole deque/steque is
 empty.)
 
 For instance,
-(....,((..,0,.)(..,(((0,0,..)),[],((0,0,.))),0),[],((..,(((..,0,0)),(((0,0,((..,0,.)(...,0,0)))),0,0),((..,0,0))),..))),.....)
+\[**....** \[(**..**,{},**.**)(**..**,\[(,{},**..**) \[\] (,{},**.**)\],)
+ \[\]
+ (**..**,\[(**..**,{},) \[(,\[{} (**..**,{},**.**)(**...**,{},)\],)
+ {}\] (**..**,{},)\],**..**)\] **.....**\]
 can be represented as follows:
 
                 _____prefix________    c l _________suffix___________
