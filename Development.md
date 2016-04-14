@@ -13,7 +13,7 @@ In ASCII art, we use the following symbols:
     pushed elements unless the operation is conditional (i.e.,
     followed by `?`)
  3. `o` (and `x`) to denote an *element* (that is *removed*, respectively)
- 4. `>` and `<` to denote an **element in a *prefix* or *suffix***,
+ 4. `>` and `<` to denote an **element** in a ***prefix*** or ***suffix***,
     respectively, forming a *buffer* at the top level
  5. `| \`, `/ |` and `/ \`, to represent **tuples** (of elements)
     comprising *prefix*, *suffix* or ***either***, respectively
