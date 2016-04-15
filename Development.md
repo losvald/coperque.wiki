@@ -185,14 +185,83 @@ structure:
 
 **TODO**
 
-### Fixing after *popping the prefix* that causes the Redness
+**TODO**
+
+**TODO**
+
+### CATENATE
+
+#### *Some* buffers are empty (in *Only without* children)
+
+Subcase: **In *both* deques (4.)**
+
+* Combine into `>{8,}` if one is `x{,7}`, or `>{,8} <{,8}` otherwise.
+
+Subcase: **In *first* (symmetrically last) deque only (2. & 3.)**
+
+      new pfx
+    ------------                  |?   only OR left |?
+    >{,8}? >{5,} x+    :  x{5,}   |   (<{6,}|, >  > | <{6,})
+     .     ~~~~~  v?
+      .          /   \?         /   \*
+       OR .  .  .>{8,}
+                 \   /          \   /
+                 ---------------------
+                    maybe new child
+
+#### *All* 2-4 buffers are non-empty
+
+Subcase: ***Only without* child (1d.)**
+
+     old pfx          old sfx      old pfx        old sfx
+      -----         ----------      -----      --------------
+    ( >{5,} >{3,6}  x{3,6} < <  OR  >{5,} >{3} x{3} <{4,} < < )  : Q0
+            ~~~~~~         ---            ~~~~       v    ---
+      ------------         new      ----------      /   \ new
+      new pfx            sfx        new pfx         <{4,} sfx
+                                                    \   /
+                                                    ~~~~~
+
+Subcase: ***Only* with child (1c.)**
+
+              |
+      >{5,}   |    <{3,} < <  : Q0
+              =     v    ---
+            /   \+ /   \ new
+                   <{3,} sfx
+            \   /  \   /
+                   ~~~~~
+            ------------
+              new child
+
+Subcase: ***Left without* child and *Right* `->` *Only* (1b.)**
+
+          old sfx
+             ----       |?
+      >{5,}  o  o, o  o | <{5,}  : Q0
+      -----------------
+          new pfx
+
+Subcase: ***Left* with child and *Right* (1a.)**
+
+              |               |?
+      >{5,}   |    <  <, >  > | <{3,} < <  : Q0
+              =      v    v   v       ---
+            /   \+ /          |?    \ new
+                   >  >  >  > | <{3,} sfx
+            \   /  \          |     /
+                   ~~~~~~~~~~~~~~~~~~
+            -------------------------
+                new child
+
+### POP: Fixing after *popping the prefix* that causes the Redness
 
 * semiregularity implies a *regular* child deque, which exists due to
   color shift
 
 #### *Left and Right*, or *Only with neither* prefix nor suffix of size less than 8
 
-##### First triple's either buffer is empty (*no* child deque)
+Subcase: First triple's either buffer is empty (*no* child deque)
 
             ~~~~~     |            only OR left |?
        >{5} >{3,}     |      <  < (<{6,}|, >  > |  <{6,})
@@ -202,7 +271,7 @@ structure:
     & use  X buf X  \   /
     non-empty       ~~~~~~
 
-##### First triple's buffers are non-empty (*possible* child deque)
+Subcase: First triple's buffers are non-empty (*possible* child deque)
 
      Pop a triple
            X~~~~~|?    X Store its  |          only OR left |?
