@@ -184,3 +184,19 @@ structure:
 ## `CatDeq` - Catenable Double-ended queue (Section 6)
 
 **TODO**
+
+### Pop
+**TODO**
+
+#### Pop 2c)
+
+     Pop a triple    ^ .  .  .  .  .  .  .  .  .  .  .  .Use sfx from popped
+           X~~~~~|?  . X Store its/   \* X Eject|?  .  X  . ~~~~~ or ejected
+    >{5,7}  >{3,}| x{3,} sfx             x{3,}  |  x{3,}    >{3,}  >{5,7}
+     Use   X pfx |   . X as triple\   /  X      |tripleX
+     popped  ^ & v?  = .(  _____           =    v       )?  #        .  .  .  .
+     triple's  d |?  OR  : /old\  /   \* /   \ :|? d        # Note .      &  .
+               e |i      : >{3,}         >{3,} :|C e        #        .
+               q |f a    : \sfx/  \   /  \   / :|a q        # denotes alternate
+               u    n    Cat them with the rest  t u        # operations for sfx
+               e    y    ~~~~~~~~~~~~~~~~~~~~~     e
