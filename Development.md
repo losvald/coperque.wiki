@@ -124,7 +124,7 @@ Note observation #3 is not a problem:
 
 In this case, the bigger buffer of `d` has *at least 2* elements.
 
-##### Empty smaller buffer
+##### 0) Empty smaller buffer
 
                      |  ~ G~
          o? o? o  o  |  o  o
@@ -133,7 +133,7 @@ In this case, the bigger buffer of `d` has *at least 2* elements.
                o  o     o  o
                ~  ~ [YX]  G
 
-##### Full bigger buffer(s)
+##### 1) Full bigger buffer(s)
 
             R        |     [GRY]           [YR]
       o  o  o  x  x  | (o  o  o?|x  x  o  o  o?)
