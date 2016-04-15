@@ -24,7 +24,7 @@ In ASCII art, we use the following symbols:
 paper; `>...<` ~ `[...]` and `|` ~ `[]`.)
 
 This allows us to compactly represent a catenable deque/steque *Q*0, which
-is *mutually recursive* and roughly:
+is ***mutually*** *recursive* and roughly:
 
 * ***Qn*** = {} | \[***Tn***\* ***Qn*+1** *Tn*\**Tn*\] |
   \[*TnTn*\* *Qn*+1 *Tn*\*\] |
@@ -69,7 +69,7 @@ A full-fledged example of a tricky case of *fixing invariant*
      pfx if    u    n    Cat them with the rest  t u        # operation on sfx
      pfx empty e    y    ~~~~~~~~~~~~~~~~~~~~~     e
 
-Common observations:
+**COMMON OBSERVATIONS:**
 
  1. (Every *preferred path* that starts at) a **child of Red** parent is
     **Green** if not Yellow, and **regular**
