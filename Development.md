@@ -1,5 +1,3 @@
-## Paper notes
-
 In ASCII art, we use the following symbols:
 
  1. `{n,}`/`{,m}` (or `{n,m}`) to indicate at least/most *n*/*m* (or
@@ -8,10 +6,9 @@ In ASCII art, we use the following symbols:
     *choice*, all from **POSIX regular expressions**; these **can be
     applied to** colors, deque/steque (elements), tuples (pairs and
     triples)
- 2. `^` and `v` to denote *a pop followed by a push* level
-    **up or down** (respectively), where `-` and `_` denote the newly
-    pushed elements unless the operation is conditional (i.e.,
-    followed by `?`)
+ 2. `^` and `v` (`=`) to denote *a pop followed by a push* to the level
+    **up or down** (same level, respectively), where `~` denote the newly
+    pushed members unless the operation is conditional (i.e., followed by `?`)
  3. `o` (and `x`) to denote an *element* (that is *removed*, respectively)
  4. `>` and `<` to denote an **element** in a ***prefix*** or ***suffix***,
     respectively, forming a *buffer* at the top level
@@ -36,12 +33,12 @@ is *mutually recursive* and roughly:
   (*Tn*-1*Tn*-1\*, *Qn*, *Tn*-1\*) ; prefix, deque/steque of tuples, suffix
 * ***T*0** = **.** ; an *element*
 
-For instance,
+e.g,
 \[**....** \[(**..**,{},**.**)(**..**,\[(,{},**..**) \[\] (,{},**.**)\],)
  \[\]
  (**..**,\[(**..**,{},) \[(,\[{} (**..**,{},**.**)(**...**,{},)\],)
  {}\] (**..**,{},)\],**..**)\] **.....**\]
-can be represented as follows (empty sequence of *Tn* is blank):
+as:
 
                 _____prefix________    c l _________suffix___________
 	   _prefix_ tuple  another tuple   h e      single tuple           _suffix__
@@ -58,15 +55,31 @@ but *at least a* tuple (element) in either prefix or suffix is
 required at each level. (The top level can be empty if the whole
 deque/steque is empty.)
 
-## Common observations
+A full-fledged example of a tricky case of *fixing invariant*
+**after popping a prefix** from an *Orange* deque.
+
+     Pop a triple    ^ .  .  .  .  .  .  .  .  .  .  .  .Use sfx from popped
+           X~~~~~|?  . X Store its/   \* X Eject|?  .  X  . ~~~~~ or ejected
+    >{5,7}  >{3,}|x{3,}? sfx             x{3,}  |  x{3,}    >{3,}  >{6,7}
+     Use   X pfx.|sfx. X as triple\   /  X      |tripleX
+     popped  ^.& v?  = .(  _____           =    v       )?  #        .  .  .  .
+     triple's. d |?  OR  : /old\? /   \* /   \ :|? d        # Note x      &  .
+            .  e |i      : >{3,}         >{3,} :|C e        #     .  .
+     sfx as.   q |f a    : \sfx/  \   /  \   / :|a q        # denote choice of
+     pfx if    u    n    Cat them with the rest  t u        # operation on sfx
+     pfx empty e    y    ~~~~~~~~~~~~~~~~~~~~~     e
+
+Common observations:
 
  1. (Every *preferred path* that starts at) a **child of Red** parent is
     **Green** if not Yellow, and **regular**
- 2. **Reqular** *Qn* is still (semi)regular after a push/inject
-    (removal from either ends, respectively)
- 3. Semiregularity (regularity) is preserved by **catenation** (if left
+ 2. Regular: *topmost* is **non-Red and** Semiregular; **no two Reds**
+	are separated by **non-Greens** *only*
+ 3. **Reqular** *Qn* is still **(semi)**regular after a **push/inject**
+    **(removal** from either ends, respectively**)**
+ 4. Semiregularity (regularity) is preserved by **catenation** (if left
     operand is a *regular steque*, respectively)
- 4. Color of *Qn* is always *the worse* of those of prefix/suffix, but
+ 5. Color of *Qn* is always *the worse* of those of prefix/suffix, but
 	*better if* one is empty **and** there is no child
 
 ## [`Deq`](https://github.com/losvald/coperque/blob/master/src/main/scala/Deq.scala) - Double-ended queue *without* catenation (Section 4)
@@ -91,7 +104,7 @@ Commonly used observations:
 	(okay because it is bottommost).
  2. *Independently* make any red/yellow buffer of `d` green, as follows:
 
-         [YR]_  _        |                 [RY]
+         [YR]~  ~        |                 [RY]
           o? o  o        |        x  x  o  o  o?
               ^                     v     # In the worst (best) case both
              | \   | \ * |?  / |*  / |    # buffers of a child become Red
@@ -100,7 +113,7 @@ Commonly used observations:
 
 Note observation #3 is not a problem:
 
-     [YR]_  _  |  _  _ [YR]    # If child changes color from G to R,
+     [YR]~  ~  |  ~  ~ [YR]    # If child changes color from G to R,
       o? o  o  |  o  o  o?     # it is eliminated (it was bottommost).
           ^         ^             G              G
          | \       / |  <===  | \   | \  OR  / |   / |
@@ -113,12 +126,12 @@ In this case, the bigger buffer of `d` has *at least 2* elements.
 
 ##### Empty smaller buffer
 
-                     |  _ G_
+                     |  ~ G~
          o? o? o  o  |  o  o
                 v         ^
                | \ ?     /\
                o  o     o  o
-               -  - [YX]  G
+               ~  ~ [YX]  G
 
 ##### Full bigger buffer(s)
 
@@ -127,7 +140,7 @@ In this case, the bigger buffer of `d` has *at least 2* elements.
                 v      ( ^?  OR    v           )
              ( | \    /\ ?)       / |
                o  o  o  o        o  o
-                  [YXG]          - Y-
+                  [YXG]            Y
 
 #### No-buffer case (`c` will be eliminated)
 
@@ -135,7 +148,7 @@ In this case, buffers of `d` contain *at most 1* element in total.
 Consequently, `c` must contain a *single* pair (otherwise, `d` would
 be yellow).
 
-     [YR]_  _  |  R
+     [YR]~  ~  |  R
       o? o  o  |
            ^
           /\
@@ -182,12 +195,6 @@ structure:
   regular expression on the right-hand side of level 1
 
 ## `CatDeq` - Catenable Double-ended queue (Section 6)
-
-**TODO**
-
-**TODO**
-
-**TODO**
 
 ### CATENATE
 
@@ -288,7 +295,7 @@ Subcase: First triple's buffers are non-empty (*possible* child deque)
 
      Pop a triple    ^ .  .  .  .  .  .  .  .  .  .  .  .Use sfx from popped
            X~~~~~|?  . X Store its/   \* X Eject|?  .  X  . ~~~~~ or ejected
-    >{5,7}  >{3,}|x{3,}? sfx             x{3,}  |  x{3,}    >{3,}  >{5,7}
+    >{5,7}  >{3,}|x{3,}? sfx             x{3,}  |  x{3,}    >{3,}  >{6,7}
      Use   X pfx.|sfx. X as triple\   /  X      |tripleX
      popped  ^.& v?  = .(  _____           =    v       )?  #        .  .  .  .
      triple's. d |?  OR  : /old\? /   \* /   \ :|? d        # Note x      &  .
