@@ -185,18 +185,45 @@ structure:
 
 **TODO**
 
-### Pop
-**TODO**
+### Fixing after *popping the prefix* that causes the Redness
 
-#### Pop 2c)
+* semiregularity implies a *regular* child deque, which exists due to
+  color shift
+
+#### *Left and Right*, or *Only with neither* prefix nor suffix of size less than 8
+
+##### First triple's either buffer is empty (*no* child deque)
+
+            ~~~~~     |            only OR left |?
+       >{5} >{3,}     |      <  < (<{6,}|, >  > |  <{6,})
+	          ^
+    Pop a  X     X  /   \*
+    triple  x{3,}
+    & use  X buf X  \   /
+    non-empty       ~~~~~~
+
+##### First triple's buffers are non-empty (*possible* child deque)
+
+     Pop a triple
+           X~~~~~|?    X Store its  |          only OR left |?
+    >{5,7}  >{3,}| x{3,} sfx        |    <  < (<{6,}|, >  > |  <{6,})
+     Use   X pfx |   . X as triple
+     popped  ^ & v   = .   _____                            #     x
+     triple's  d |?  AND : /old\  /   \*                    # Note  .  denotes
+             C e |i a    : >{3,}                            #         .
+             a q |f n    : \sfx/  \   /                     #           .
+             t u    y  with the new rest                    # operation on sfx
+               e ~~~~~~~~~~~~~~~~~~~~~~~
+
+#### *Only* with *both* prefix and suffix of size less than 8
 
      Pop a triple    ^ .  .  .  .  .  .  .  .  .  .  .  .Use sfx from popped
            X~~~~~|?  . X Store its/   \* X Eject|?  .  X  . ~~~~~ or ejected
-    >{5,7}  >{3,}| x{3,} sfx             x{3,}  |  x{3,}    >{3,}  >{5,7}
-     Use   X pfx |   . X as triple\   /  X      |tripleX
-     popped  ^ & v?  = .(  _____           =    v       )?  #        .  .  .  .
-     triple's  d |?  OR  : /old\  /   \* /   \ :|? d        # Note .      &  .
-               e |i      : >{3,}         >{3,} :|C e        #        .
-               q |f a    : \sfx/  \   /  \   / :|a q        # denotes alternate
-               u    n    Cat them with the rest  t u        # operations for sfx
-               e    y    ~~~~~~~~~~~~~~~~~~~~~     e
+    >{5,7}  >{3,}|x{3,}? sfx             x{3,}  |  x{3,}    >{3,}  >{5,7}
+     Use   X pfx.|sfx. X as triple\   /  X      |tripleX
+     popped  ^.& v?  = .(  _____           =    v       )?  #        .  .  .  .
+     triple's. d |?  OR  : /old\? /   \* /   \ :|? d        # Note x      &  .
+            .  e |i      : >{3,}         >{3,} :|C e        #     .  .
+     sfx as.   q |f a    : \sfx/  \   /  \   / :|a q        # denote choice of
+     pfx if    u    n    Cat them with the rest  t u        # operation on sfx
+     pfx empty e    y    ~~~~~~~~~~~~~~~~~~~~~     e
